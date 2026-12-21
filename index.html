@@ -1,148 +1,406 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>POXSTARS SHOP</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#0d0d18;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- text-align:center;
- padding:55px 15px 35px;
- background:linear-gradient(135deg,#211344,#111124);
-}
-.logo{
- font-size:38px;
- font-weight:bold;
- color:#b99aff;
-}
-header p{color:#bbb}
-main{max-width:950px;margin:35px auto;padding:15px}
-h2{text-align:center;margin-bottom:25px}
-.products{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
- gap:18px;
-}
-.card{
- background:#1b1b2d;
- border:1px solid #383052;
- border-radius:18px;
- padding:25px 15px;
- text-align:center;
-}
-.card h3{font-size:27px;margin:5px}
-.price{
- color:#b99aff;
- font-size:23px;
- font-weight:bold;
- margin:15px 0;
-}
-.btn{
- display:block;
- background:#8b5cf6;
- color:white;
- text-decoration:none;
- padding:13px;
- border-radius:12px;
- font-weight:bold;
- transition:.2s;
-}
-.btn:hover{background:#7042d6}
-.support{
- margin-top:35px;
- padding:30px 15px;
- background:#1b1b2d;
- border-radius:18px;
- text-align:center;
-}
-.support p{color:#bbb;line-height:1.6}
-.support .btn{
- max-width:280px;
- margin:20px auto 0;
-}
-.info{
- color:#aaa;
- text-align:center;
- line-height:1.7;
- margin:30px 0;
-}
-footer{
- text-align:center;
- color:#777;
- padding:25px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POXSTARS SHOP — Telegram Stars</title>
+  <meta name="description" content="Покупка Telegram Stars в POXSTARS SHOP. Выбери количество звёзд и оформи заказ через Telegram-бота.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #39a9ff;
+      --dark-blue: #1264b5;
+      --text: #173451;
+      --muted: #64819c;
+      --glass: rgba(255, 255, 255, 0.72);
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, #ffffff 0, transparent 30%),
+        linear-gradient(135deg, #dff5ff, #b9e5ff 50%, #eaf8ff);
+      overflow-x: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -30px;
+      color: white;
+      opacity: 0.85;
+      text-shadow: 0 0 8px #fff;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    header {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 25px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #1768ad;
+    }
+
+    .logo span {
+      color: #40aaff;
+    }
+
+    .support {
+      text-decoration: none;
+      color: #1768ad;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.9);
+      padding: 12px 19px;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .support:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px #6bbde955;
+    }
+
+    .hero {
+      width: min(900px, 92%);
+      margin: 65px auto 45px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.7);
+      color: #2789ce;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 22px;
+      border: 1px solid white;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 66px);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: #164c7d;
+    }
+
+    h1 span {
+      color: #35a9f5;
+    }
+
+    .hero p {
+      max-width: 580px;
+      margin: 20px auto 0;
+      color: #557895;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 16px 30px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: white;
+      font-weight: 800;
+      background: linear-gradient(135deg, #50bdff, #2588e7);
+      box-shadow: 0 10px 25px #2588e744;
+      transition: .2s;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px #2588e766;
+    }
+
+    .section {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 25px 0 75px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      color: #164c7d;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 35px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      position: relative;
+      padding: 27px 20px;
+      border-radius: 25px;
+      text-align: center;
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,.95);
+      box-shadow: 0 12px 35px rgba(55, 139, 190, .12);
+      backdrop-filter: blur(12px);
+      transition: .25s;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(55, 139, 190, .2);
+    }
+
+    .star {
+      font-size: 43px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 5px 8px #f4c84b66);
+    }
+
+    .product h3 {
+      font-size: 25px;
+      color: #164c7d;
+      margin-bottom: 9px;
+    }
+
+    .product .amount {
+      color: #64819c;
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .price {
+      font-size: 30px;
+      font-weight: 900;
+      color: #238bd6;
+      margin-bottom: 20px;
+    }
+
+    .buy {
+      display: block;
+      padding: 14px 12px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: white;
+      font-weight: 800;
+      background: linear-gradient(135deg, #50bdff, #2588e7);
+      box-shadow: 0 7px 18px #2588e733;
+      transition: .2s;
+    }
+
+    .buy:hover {
+      transform: scale(1.04);
+    }
+
+    .info {
+      width: min(850px, 92%);
+      margin: 0 auto 65px;
+      padding: 27px;
+      text-align: center;
+      border-radius: 23px;
+      background: rgba(255,255,255,.65);
+      border: 1px solid white;
+      color: #557895;
+      line-height: 1.7;
+    }
+
+    .info strong {
+      color: #1768ad;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: #6687a1;
+      border-top: 1px solid rgba(255,255,255,.65);
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 18px 0;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .support {
+        padding: 10px 13px;
+        font-size: 13px;
+      }
+
+      .hero {
+        margin-top: 45px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .section-title {
+        font-size: 27px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
- <div class="logo">⭐ POXSTARS SHOP</div>
- <p>Магазин Telegram Stars</p>
-</header>
+  <div class="snow" id="snow"></div>
 
-<main>
- <h2>Выбери количество звёзд</h2>
+  <header>
+    <div class="logo">POX<span>STARS</span> SHOP</div>
+    <a class="support" href="https://t.me/doyall" target="_blank">
+      Поддержка ↗
+    </a>
+  </header>
 
- <div class="products">
+  <main>
+    <section class="hero">
+      <div class="tag">❄ ЗИМНЕЕ ПРЕДЛОЖЕНИЕ ❄</div>
 
-  <div class="card">
-   <h3>50 ⭐</h3>
-   <div class="price">90 ₽</div>
-   <a class="btn" href="https://t.me/doyall">Заказать</a>
-  </div>
+      <h1>Твои Telegram<br><span>Stars</span> начинаются здесь</h1>
 
-  <div class="card">
-   <h3>100 ⭐</h3>
-   <div class="price">180 ₽</div>
-   <a class="btn" href="https://t.me/doyall">Заказать</a>
-  </div>
+      <p>
+        Выбирай нужное количество звёзд и переходи в нашего Telegram-бота,
+        чтобы оформить заказ.
+      </p>
 
-  <div class="card">
-   <h3>250 ⭐</h3>
-   <div class="price">450 ₽</div>
-   <a class="btn" href="https://t.me/doyall">Заказать</a>
-  </div>
+      <a class="hero-button" href="https://t.me/poxystarsbot" target="_blank">
+        Перейти в магазин →
+      </a>
+    </section>
 
-  <div class="card">
-   <h3>500 ⭐</h3>
-   <div class="price">900 ₽</div>
-   <a class="btn" href="https://t.me/doyall">Заказать</a>
-  </div>
+    <section class="section" id="catalog">
+      <h2 class="section-title">Каталог звёзд</h2>
+      <p class="section-subtitle">Выбери подходящий набор ✨</p>
 
-  <div class="card">
-   <h3>1000 ⭐</h3>
-   <div class="price">1800 ₽</div>
-   <a class="btn" href="https://t.me/doyall">Заказать</a>
-  </div>
+      <div class="products">
 
- </div>
+        <div class="product">
+          <div class="star">⭐</div>
+          <h3>50 Stars</h3>
+          <div class="amount">50 Telegram Stars</div>
+          <div class="price">90 ₽</div>
+          <a class="buy" href="https://t.me/poxystarsbot?start=stars_50" target="_blank">
+            Купить →
+          </a>
+        </div>
 
- <div class="support">
-  <h2>📞 Поддержка</h2>
-  <p>Есть вопросы? Напиши нам в Telegram!</p>
-  <a class="btn" href="https://t.me/doyall">
-   Написать в личные сообщения
-  </a>
- </div>
+        <div class="product">
+          <div class="star">⭐</div>
+          <h3>100 Stars</h3>
+          <div class="amount">100 Telegram Stars</div>
+          <div class="price">180 ₽</div>
+          <a class="buy" href="https://t.me/poxystarsbot?start=stars_100" target="_blank">
+            Купить →
+          </a>
+        </div>
 
- <div class="info">
-  <p>Стоимость одной звезды — 1,80 ₽.</p>
-  <p>После согласования заказа администратор выполняет его вручную.</p>
-  <p>Оплата через сайт пока не подключена.</p>
- </div>
-</main>
+        <div class="product">
+          <div class="star">⭐</div>
+          <h3>250 Stars</h3>
+          <div class="amount">250 Telegram Stars</div>
+          <div class="price">450 ₽</div>
+          <a class="buy" href="https://t.me/poxystarsbot?start=stars_250" target="_blank">
+            Купить →
+          </a>
+        </div>
 
-<footer>
- POXSTARS SHOP © 2026
-</footer>
+        <div class="product">
+          <div class="star">⭐</div>
+          <h3>500 Stars</h3>
+          <div class="amount">500 Telegram Stars</div>
+          <div class="price">900 ₽</div>
+          <a class="buy" href="https://t.me/poxystarsbot?start=stars_500" target="_blank">
+            Купить →
+          </a>
+        </div>
+
+        <div class="product">
+          <div class="star">⭐</div>
+          <h3>1000 Stars</h3>
+          <div class="amount">1000 Telegram Stars</div>
+          <div class="price">1 800 ₽</div>
+          <a class="buy" href="https://t.me/poxystarsbot?start=stars_1000" target="_blank">
+            Купить →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="info">
+      <strong>❄ Как оформить заказ?</strong><br>
+      1. Выбери количество Telegram Stars.<br>
+      2. Нажми кнопку «Купить».<br>
+      3. Продолжи оформление заказа в Telegram-боте.<br><br>
+
+      <strong>Важно:</strong> выдача звёзд осуществляется вручную.
+      Онлайн-оплата на сайте пока не подключена.
+      Если возникнут вопросы, напиши в поддержку.
+    </section>
+  </main>
+
+  <footer>
+    © 2026 POXSTARS SHOP · Telegram Stars
+  </footer>
+
+  <script>
+    const snow = document.getElementById("snow");
+
+    for (let i = 0; i < 45; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = "❄";
+      flake.style.left = Math.random() * 100 + "%";
+      flake.style.fontSize = (10 + Math.random() * 15) + "px";
+      flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+      flake.style.animationDelay = (Math.random() * 10) + "s";
+      snow.appendChild(flake);
+    }
+  </script>
 
 </body>
 </html>
