@@ -1,21 +1,24 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>POXSTARS SHOP — Stars & Premium</title>
-<meta name="description" content="POXSTARS SHOP — Telegram Stars и Telegram Premium. Выбирай тариф, оформляй заказ через нашего Telegram-бота.">
+<title>POXSTARS SHOP — Telegram Stars & Premium</title>
+<meta name="description" content="POXSTARS SHOP — Telegram Stars и Telegram Premium. Выбирай тариф и оформляй заказ через Telegram.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
   --blue: #70caff;
   --light: #bceaff;
   --white: #f5fbff;
   --muted: #a7c7df;
-  --panel: rgba(15,43,76,.72);
+  --panel: rgba(15, 43, 76, .68);
+  --dark: #071629;
 }
 
 * {
@@ -24,7 +27,9 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: 'Manrope', sans-serif;
@@ -32,9 +37,18 @@ body {
   background:
     radial-gradient(ellipse at 15% 15%, #164c79 0%, transparent 42%),
     radial-gradient(ellipse at 85% 40%, #153b69 0%, transparent 40%),
-    linear-gradient(145deg,#071629,#0b2544 55%,#071629);
+    linear-gradient(145deg, #071629, #0b2544 55%, #071629);
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,.25));
+  z-index: -1;
 }
 
 .snow {
@@ -55,7 +69,13 @@ body {
 }
 
 @keyframes fall {
-  to { transform: translateY(110vh) translateX(45px) rotate(360deg); }
+  to {
+    transform: translateY(110vh) translateX(45px) rotate(360deg);
+  }
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 header {
@@ -75,29 +95,34 @@ header {
   white-space: nowrap;
 }
 
-.logo span { color: var(--blue); }
+.logo span {
+  color: var(--blue);
+}
 
 nav {
   display: flex;
+  align-items: center;
   gap: 23px;
-  flex-wrap: wrap;
 }
 
 nav a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
   transition: .2s;
 }
 
-nav a:hover { color: white; }
+nav a:hover {
+  color: white;
+}
 
 .hero {
   max-width: 950px;
-  margin: 65px auto 65px;
+  margin: 65px auto 80px;
   padding: 25px;
   text-align: center;
+  position: relative;
 }
 
 .tag {
@@ -113,7 +138,7 @@ nav a:hover { color: white; }
 }
 
 .hero h1 {
-  font-size: clamp(38px,7vw,72px);
+  font-size: clamp(38px, 7vw, 72px);
   line-height: 1.12;
   font-weight: 800;
   letter-spacing: -3px;
@@ -126,10 +151,17 @@ nav a:hover { color: white; }
 
 .hero p {
   color: var(--muted);
-  max-width: 600px;
+  max-width: 570px;
   margin: 22px auto 30px;
   line-height: 1.8;
   font-size: 15px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .btn {
@@ -147,7 +179,7 @@ nav a:hover { color: white; }
 }
 
 .btn-primary {
-  background: linear-gradient(135deg,#a5e3ff,#54baff);
+  background: linear-gradient(135deg, #a5e3ff, #54baff);
   color: #08223c;
   box-shadow: 0 8px 30px rgba(72,174,255,.25);
 }
@@ -163,12 +195,16 @@ nav a:hover { color: white; }
   background: rgba(255,255,255,.06);
 }
 
-.btn-secondary:hover { background: rgba(255,255,255,.13); }
+.btn-secondary:hover {
+  background: rgba(255,255,255,.13);
+  transform: translateY(-3px);
+}
 
 .section {
   max-width: 1100px;
   margin: 0 auto;
   padding: 55px 24px;
+  scroll-margin-top: 20px;
 }
 
 .section-heading {
@@ -177,7 +213,7 @@ nav a:hover { color: white; }
 }
 
 .section-heading h2 {
-  font-size: clamp(27px,4vw,39px);
+  font-size: clamp(27px, 4vw, 39px);
   margin-bottom: 12px;
 }
 
@@ -189,7 +225,7 @@ nav a:hover { color: white; }
 
 .catalog {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(195px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 17px;
 }
 
@@ -199,7 +235,7 @@ nav a:hover { color: white; }
   text-align: center;
   border-radius: 23px;
   border: 1px solid rgba(160,220,255,.15);
-  background: linear-gradient(145deg,rgba(28,72,111,.65),rgba(11,35,65,.8));
+  background: linear-gradient(145deg, rgba(28,72,111,.65), rgba(11,35,65,.8));
   box-shadow: 0 12px 35px rgba(0,0,0,.15);
   transition: .3s;
   overflow: hidden;
@@ -217,12 +253,15 @@ nav a:hover { color: white; }
   filter: drop-shadow(0 0 12px #80d5ff);
 }
 
-.card h3 { font-size: 24px; }
+.card h3 {
+  font-size: 25px;
+}
 
 .card .sub {
   color: var(--muted);
   font-size: 12px;
   margin-top: 5px;
+  min-height: 20px;
 }
 
 .price {
@@ -254,20 +293,52 @@ nav a:hover { color: white; }
 }
 
 .premium-card {
-  background: linear-gradient(145deg,rgba(39,70,111,.8),rgba(12,30,65,.9));
+  background: linear-gradient(145deg, rgba(65,49,111,.7), rgba(24,30,70,.9));
+  border-color: rgba(174,151,255,.22);
 }
 
-.diamond {
-  font-size: 43px;
-  margin-bottom: 12px;
-  filter: drop-shadow(0 0 15px #8bd9ff);
+.premium-card:hover {
+  border-color: rgba(174,151,255,.65);
+  box-shadow: 0 15px 40px rgba(133,105,255,.17);
 }
 
-.premium-card .price { color: #a5e3ff; }
+.premium-card .star {
+  filter: drop-shadow(0 0 12px #b69aff);
+}
+
+.premium-card .btn-primary {
+  background: linear-gradient(135deg, #d2c2ff, #9e83ff);
+  color: #211342;
+  box-shadow: 0 8px 30px rgba(147,116,255,.2);
+}
+
+.premium-card .btn-primary:hover {
+  box-shadow: 0 12px 35px rgba(147,116,255,.4);
+}
+
+.premium-label {
+  position: absolute;
+  top: 13px;
+  right: -28px;
+  transform: rotate(35deg);
+  background: #c4b1ff;
+  color: #241447;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 5px 35px;
+}
+
+.catalog-note {
+  text-align: center;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 17px;
 }
 
@@ -276,6 +347,12 @@ nav a:hover { color: white; }
   border: 1px solid rgba(160,220,255,.13);
   border-radius: 20px;
   padding: 24px;
+  transition: .25s;
+}
+
+.step:hover {
+  transform: translateY(-4px);
+  border-color: rgba(112,202,255,.4);
 }
 
 .step-number {
@@ -314,11 +391,13 @@ nav a:hover { color: white; }
   line-height: 1.8;
 }
 
-.notice strong { color: white; }
+.notice strong {
+  color: white;
+}
 
 .benefits {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 17px;
 }
 
@@ -327,6 +406,12 @@ nav a:hover { color: white; }
   border-radius: 18px;
   background: rgba(255,255,255,.045);
   border: 1px solid rgba(255,255,255,.09);
+  transition: .25s;
+}
+
+.benefit:hover {
+  transform: translateY(-4px);
+  border-color: rgba(112,202,255,.35);
 }
 
 .benefit .emoji {
@@ -345,33 +430,48 @@ nav a:hover { color: white; }
   line-height: 1.7;
 }
 
-.feature-grid {
+.bot-box {
+  max-width: 950px;
+  margin: auto;
+  padding: 32px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, rgba(25,75,120,.65), rgba(12,35,68,.85));
+  border: 1px solid rgba(112,202,255,.2);
+}
+
+.bot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 17px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 25px;
 }
 
-.feature {
-  padding: 23px;
-  border-radius: 19px;
-  background: linear-gradient(145deg,rgba(28,72,111,.5),rgba(11,35,65,.7));
-  border: 1px solid rgba(160,220,255,.13);
+.bot-feature {
+  padding: 20px;
+  border-radius: 17px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
 }
 
-.feature .emoji {
-  font-size: 29px;
-  margin-bottom: 12px;
+.bot-feature .emoji {
+  font-size: 25px;
+  margin-bottom: 10px;
 }
 
-.feature h3 {
-  font-size: 15px;
-  margin-bottom: 8px;
+.bot-feature h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
 }
 
-.feature p {
+.bot-feature p {
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.7;
-  color: var(--muted);
+}
+
+.bot-action {
+  text-align: center;
+  margin-top: 25px;
 }
 
 .support-box {
@@ -380,17 +480,23 @@ nav a:hover { color: white; }
   text-align: center;
   padding: 43px 25px;
   border-radius: 25px;
-  background: linear-gradient(135deg,rgba(33,91,139,.65),rgba(12,39,70,.85));
+  background: linear-gradient(135deg, rgba(33,91,139,.65), rgba(12,39,70,.85));
   border: 1px solid rgba(112,202,255,.22);
 }
 
-.support-box h2 { font-size: 30px; }
+.support-box h2 {
+  font-size: 30px;
+}
 
 .support-box p {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.8;
   margin: 13px auto 24px;
+}
+
+.support-box .btn {
+  margin: 4px;
 }
 
 footer {
@@ -407,23 +513,59 @@ footer a {
   text-decoration: none;
 }
 
-@media(max-width:650px) {
+footer .logo {
+  margin-bottom: 10px;
+}
+
+@media(max-width: 760px) {
   header {
-    padding: 20px;
     flex-direction: column;
+    padding: 20px;
   }
 
   nav {
     justify-content: center;
-    gap: 13px;
+    flex-wrap: wrap;
+    gap: 14px;
   }
 
-  nav a { font-size: 11px; }
-  .logo { font-size: 19px; }
-  .hero { margin: 40px auto 45px; }
-  .section { padding: 40px 18px; }
-  .hero h1 { letter-spacing: -1.5px; }
-  .hero .btn { margin: 5px; }
+  nav a {
+    font-size: 11px;
+  }
+
+  .hero {
+    margin: 40px auto 45px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .section {
+    padding: 40px 18px;
+  }
+
+  .bot-box {
+    padding: 22px;
+  }
+}
+
+@media(max-width: 420px) {
+  .logo {
+    font-size: 19px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .catalog {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -438,34 +580,52 @@ footer a {
   <nav>
     <a href="#catalog">Stars</a>
     <a href="#premium">Premium</a>
-    <a href="#features">Возможности</a>
     <a href="#how">Как купить</a>
+    <a href="#bot">Возможности</a>
     <a href="#support">Поддержка</a>
   </nav>
 </header>
 
 <main>
 
+<!-- ГЛАВНЫЙ ЭКРАН -->
 <section class="hero">
-  <div class="tag">❄️ POXSTARS SHOP — TELEGRAM STORE</div>
+  <div class="tag">❄️ TELEGRAM STARS & PREMIUM SHOP</div>
 
-  <h1>ТВОИ ЗВЁЗДЫ.<br><span>ТВОЙ PREMIUM.</span></h1>
+  <h1>
+    ТВОИ ЗВЁЗДЫ.<br>
+    <span>ТВОЙ TELEGRAM.</span>
+  </h1>
 
   <p>
-    Telegram Stars и Telegram Premium в одном магазине.
-    Выбирай товар, оформляй заявку через нашего Telegram-бота
-    и следи за статусом заказа.
+    Добро пожаловать в POXSTARS SHOP!
+    Выбирай Telegram Stars или Premium,
+    оформляй заказ через нашего Telegram-бота
+    и получай помощь поддержки.
   </p>
 
-  <a href="#catalog" class="btn btn-primary">⭐ Купить Stars</a>
-  <a href="#premium" class="btn btn-secondary">💎 Купить Premium</a>
+  <div class="hero-buttons">
+    <a href="#catalog" class="btn btn-primary">
+      ⭐ Выбрать звёзды
+    </a>
+
+    <a href="#premium" class="btn btn-secondary">
+      💎 Telegram Premium
+    </a>
+
+    <a href="https://t.me/doyall" class="btn btn-secondary">
+      💬 Поддержка
+    </a>
+  </div>
 </section>
 
+
+<!-- КАТАЛОГ STARS -->
 <section class="section" id="catalog">
 
   <div class="section-heading">
     <h2>⭐ Каталог Telegram Stars</h2>
-    <p>Выбери подходящий пакет звёзд</p>
+    <p>Выбери подходящий пакет и переходи к оформлению заказа</p>
   </div>
 
   <div class="catalog">
@@ -475,7 +635,9 @@ footer a {
       <h3>50 Stars</h3>
       <div class="sub">Небольшой пакет</div>
       <div class="price">90 ₽</div>
-      <a class="btn btn-primary" href="https://t.me/poxystarsbot">Купить</a>
+      <a class="btn btn-primary" href="https://t.me/poxystarsbot?start=stars">
+        Купить
+      </a>
     </div>
 
     <div class="card">
@@ -483,7 +645,9 @@ footer a {
       <h3>100 Stars</h3>
       <div class="sub">Популярный выбор</div>
       <div class="price">180 ₽</div>
-      <a class="btn btn-primary" href="https://t.me/poxystarsbot">Купить</a>
+      <a class="btn btn-primary" href="https://t.me/poxystarsbot?start=stars">
+        Купить
+      </a>
     </div>
 
     <div class="card popular">
@@ -492,7 +656,9 @@ footer a {
       <h3>250 Stars</h3>
       <div class="sub">Для активного Telegram</div>
       <div class="price">450 ₽</div>
-      <a class="btn btn-primary" href="https://t.me/poxystarsbot">Купить</a>
+      <a class="btn btn-primary" href="https://t.me/poxystarsbot?start=stars">
+        Купить
+      </a>
     </div>
 
     <div class="card">
@@ -500,7 +666,9 @@ footer a {
       <h3>500 Stars</h3>
       <div class="sub">Большой пакет</div>
       <div class="price">900 ₽</div>
-      <a class="btn btn-primary" href="https://t.me/poxystarsbot">Купить</a>
+      <a class="btn btn-primary" href="https://t.me/poxystarsbot?start=stars">
+        Купить
+      </a>
     </div>
 
     <div class="card">
@@ -508,75 +676,78 @@ footer a {
       <h3>1000 Stars</h3>
       <div class="sub">Максимальный пакет</div>
       <div class="price">1 800 ₽</div>
-      <a class="btn btn-primary" href="https://t.me/poxystarsbot">Купить</a>
+      <a class="btn btn-primary" href="https://t.me/poxystarsbot?start=stars">
+        Купить
+      </a>
     </div>
 
   </div>
 
-  <div class="notice">
-    🎟 Промокоды доступны в Telegram-боте.
-    Если у тебя есть действующий промокод, введи его при оформлении заказа.
-    Скидка зависит от условий конкретного промокода.
+  <div class="catalog-note">
+    ⭐ Все заказы оформляются через Telegram-бота.
+    Перед оплатой дождись подтверждения заказа.
   </div>
 
 </section>
 
+
+<!-- КАТАЛОГ PREMIUM -->
 <section class="section" id="premium">
 
   <div class="section-heading">
     <h2>💎 Telegram Premium</h2>
-    <p>Выбери срок подписки и оформи заявку через бота</p>
+    <p>Выбери подходящий срок подписки</p>
   </div>
 
   <div class="catalog">
 
     <div class="card premium-card">
-      <div class="diamond">💎</div>
+      <div class="star">💎</div>
       <h3>3 месяца</h3>
-      <div class="sub">Telegram Premium</div>
+      <div class="sub">Premium на 3 месяца</div>
       <div class="price">1 200 ₽</div>
-      <a class="btn btn-primary" href="https://t.me/poxystarsbot">
-        Купить Premium
+      <a class="btn btn-primary" href="https://t.me/poxystarsbot?start=premium">
+        Купить
       </a>
     </div>
 
     <div class="card premium-card popular">
-      <div class="popular-label">ВЫГОДНО</div>
-      <div class="diamond">💎</div>
+      <div class="premium-label">ВЫГОДНО</div>
+      <div class="star">💎</div>
       <h3>6 месяцев</h3>
-      <div class="sub">Telegram Premium</div>
+      <div class="sub">Premium на 6 месяцев</div>
       <div class="price">1 500 ₽</div>
-      <a class="btn btn-primary" href="https://t.me/poxystarsbot">
-        Купить Premium
+      <a class="btn btn-primary" href="https://t.me/poxystarsbot?start=premium">
+        Купить
       </a>
     </div>
 
     <div class="card premium-card">
-      <div class="diamond">👑</div>
+      <div class="star">👑</div>
       <h3>12 месяцев</h3>
-      <div class="sub">Telegram Premium</div>
+      <div class="sub">Premium на целый год</div>
       <div class="price">2 700 ₽</div>
-      <a class="btn btn-primary" href="https://t.me/poxystarsbot">
-        Купить Premium
+      <a class="btn btn-primary" href="https://t.me/poxystarsbot?start=premium">
+        Купить
       </a>
     </div>
 
   </div>
 
-  <div class="notice">
-    <strong>💎 Как заказать Premium?</strong><br>
-    Перейди в Telegram-бота, выбери раздел Premium и нужный тариф.
-    После оформления заявки свяжись с поддержкой для согласования оплаты.
-    После подтверждения оплаты заказ будет обработан.
+  <div class="catalog-note">
+    💎 Для оформления заявки перейди в Telegram-бота.
+    Условия заказа уточняются у поддержки.
   </div>
 
 </section>
 
+
+<!-- КАК КУПИТЬ -->
 <section class="section" id="how">
 
   <div class="section-heading">
     <h2>📦 Как оформить заказ?</h2>
-    <p>Всё просто — несколько шагов</p>
+    <p>Всего несколько простых шагов</p>
   </div>
 
   <div class="steps">
@@ -584,94 +755,54 @@ footer a {
     <div class="step">
       <div class="step-number">01</div>
       <h3>Выбери товар</h3>
-      <p>Выбери Telegram Stars или один из тарифов Telegram Premium.</p>
+      <p>
+        Выбери нужное количество Telegram Stars
+        или срок подписки Telegram Premium.
+      </p>
     </div>
 
     <div class="step">
       <div class="step-number">02</div>
       <h3>Открой Telegram-бота</h3>
-      <p>Нажми «Купить» и перейди в официальный бот нашего магазина.</p>
+      <p>
+        Перейди в @poxystarsbot и следуй
+        инструкциям для оформления заказа.
+      </p>
     </div>
 
     <div class="step">
       <div class="step-number">03</div>
-      <h3>Оформи заявку</h3>
-      <p>Выбери нужный товар и оформи заказ. При необходимости напиши поддержке.</p>
+      <h3>Подтверди заказ</h3>
+      <p>
+        Свяжись с поддержкой. Оператор подтвердит
+        стоимость и сообщит доступный способ оплаты.
+      </p>
     </div>
 
     <div class="step">
       <div class="step-number">04</div>
       <h3>Получи заказ</h3>
-      <p>После согласования оплаты и её проверки заказ будет обработан.</p>
+      <p>
+        После проверки оплаты заказ будет обработан.
+        Статус можно уточнить через Telegram-бота.
+      </p>
     </div>
 
   </div>
 
   <div class="notice">
-    <strong>ℹ️ Важно</strong><br>
-    Онлайн-оплата на сайте не подключена.
-    Оплата согласовывается с поддержкой.
-    Не отправляй деньги до подтверждения условий заказа.
+    <strong>ℹ️ Важно знать</strong><br>
+    Заказы обрабатываются вручную.
+    Онлайн-оплата на сайте пока не подключена.
+    Перед оплатой дождись подтверждения условий заказа
+    от поддержки. Срок выполнения согласовывается с оператором.
   </div>
 
 </section>
 
-<section class="section" id="features">
 
-  <div class="section-heading">
-    <h2>⚡ Возможности нашего бота</h2>
-    <p>Управление заказами прямо в Telegram</p>
-  </div>
-
-  <div class="feature-grid">
-
-    <div class="feature">
-      <div class="emoji">📦</div>
-      <h3>Мои заказы</h3>
-      <p>Просматривай свои заявки и проверяй их текущие статусы.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">🔄</div>
-      <h3>Статусы заказов</h3>
-      <p>Получай уведомления, когда заказ ожидает оплаты, обрабатывается или выполнен.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">❌</div>
-      <h3>Отмена Premium-заявки</h3>
-      <p>Если оформил заявку случайно, можешь отменить её через бота.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">🎟</div>
-      <h3>Промокоды</h3>
-      <p>Используй доступные промокоды и получай скидки согласно их условиям.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">⭐</div>
-      <h3>Отзывы</h3>
-      <p>После выполнения заказа можно оставить оценку и отзыв о покупке.</p>
-    </div>
-
-    <div class="feature">
-      <div class="emoji">💬</div>
-      <h3>Поддержка</h3>
-      <p>Связывайся с оператором по вопросам покупки и оформления заказа.</p>
-    </div>
-
-  </div>
-
-  <div style="text-align:center;margin-top:30px">
-    <a href="https://t.me/poxystarsbot" class="btn btn-primary">
-      🚀 Открыть POXSTARS BOT
-    </a>
-  </div>
-
-</section>
-
-<section class="section">
+<!-- ПРЕИМУЩЕСТВА -->
+<section class="section" id="benefits">
 
   <div class="section-heading">
     <h2>✨ Почему POXSTARS SHOP?</h2>
@@ -683,32 +814,159 @@ footer a {
     <div class="benefit">
       <div class="emoji">💬</div>
       <h3>Личная поддержка</h3>
-      <p>Можно напрямую связаться с оператором и задать вопросы.</p>
+      <p>
+        Можно напрямую связаться с оператором
+        и задать вопросы по своему заказу.
+      </p>
     </div>
 
     <div class="benefit">
       <div class="emoji">📋</div>
       <h3>Понятные цены</h3>
-      <p>Стоимость каждого товара указана в каталоге заранее.</p>
+      <p>
+        Стоимость каждого пакета указана
+        в каталоге заранее.
+      </p>
     </div>
 
     <div class="benefit">
-      <div class="emoji">🔒</div>
-      <h3>Контроль заказов</h3>
-      <p>Заявки сохраняются в боте, а покупатель получает уведомления об изменении статуса.</p>
+      <div class="emoji">⭐</div>
+      <h3>Ручная обработка</h3>
+      <p>
+        Каждый заказ проверяется перед
+        выполнением.
+      </p>
+    </div>
+
+    <div class="benefit">
+      <div class="emoji">🤖</div>
+      <h3>Telegram-бот</h3>
+      <p>
+        Заказы оформляются через специального
+        Telegram-бота магазина.
+      </p>
+    </div>
+
+    <div class="benefit">
+      <div class="emoji">📱</div>
+      <h3>Удобное оформление</h3>
+      <p>
+        Можно выбрать Stars или Premium
+        в одном магазине.
+      </p>
+    </div>
+
+    <div class="benefit">
+      <div class="emoji">🔔</div>
+      <h3>Информация о заказе</h3>
+      <p>
+        Проверяй состояние своих заявок
+        через доступные функции бота.
+      </p>
     </div>
 
   </div>
 
 </section>
 
+
+<!-- ВОЗМОЖНОСТИ БОТА -->
+<section class="section" id="bot">
+
+  <div class="section-heading">
+    <h2>🤖 Наш Telegram-бот</h2>
+    <p>Управляй своими заказами прямо в Telegram</p>
+  </div>
+
+  <div class="bot-box">
+
+    <div class="section-heading">
+      <h2 style="font-size:25px;">@poxystarsbot</h2>
+      <p>
+        Оформление заказов и связь с магазином
+        в одном удобном месте.
+      </p>
+    </div>
+
+    <div class="bot-grid">
+
+      <div class="bot-feature">
+        <div class="emoji">🛍️</div>
+        <h3>Каталог товаров</h3>
+        <p>
+          Выбирай доступные пакеты Stars
+          и тарифы Premium.
+        </p>
+      </div>
+
+      <div class="bot-feature">
+        <div class="emoji">📦</div>
+        <h3>Мои заказы</h3>
+        <p>
+          Просматривай свои оформленные
+          заявки.
+        </p>
+      </div>
+
+      <div class="bot-feature">
+        <div class="emoji">🔔</div>
+        <h3>Статусы заказов</h3>
+        <p>
+          Следи за изменением статуса
+          своей заявки.
+        </p>
+      </div>
+
+      <div class="bot-feature">
+        <div class="emoji">💬</div>
+        <h3>Поддержка</h3>
+        <p>
+          Связывайся с оператором,
+          если возникли вопросы.
+        </p>
+      </div>
+
+      <div class="bot-feature">
+        <div class="emoji">❌</div>
+        <h3>Отмена заявки</h3>
+        <p>
+          Для доступных заявок можно
+          воспользоваться отменой в боте.
+        </p>
+      </div>
+
+      <div class="bot-feature">
+        <div class="emoji">🎟️</div>
+        <h3>Промокоды</h3>
+        <p>
+          Если действует акция, информацию
+          о промокоде можно получить в боте.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="bot-action">
+      <a href="https://t.me/poxystarsbot" class="btn btn-primary">
+        🚀 Открыть Telegram-бота
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ПОДДЕРЖКА -->
 <section class="section" id="support">
 
   <div class="support-box">
+
     <h2>💬 Нужна помощь?</h2>
 
     <p>
-      Есть вопросы по Telegram Stars или Premium?
+      Есть вопросы по покупке Telegram Stars
+      или Telegram Premium?
       Напиши в нашу поддержку — оператор поможет
       разобраться с оформлением заказа.
     </p>
@@ -717,36 +975,73 @@ footer a {
       Написать в поддержку
     </a>
 
-    <p style="margin-bottom:0">Telegram: @doyall</p>
+    <a href="https://t.me/poxystarsbot" class="btn btn-secondary">
+      Открыть бота
+    </a>
+
+    <p style="margin-bottom:0">
+      Telegram: @doyall
+    </p>
+
   </div>
 
 </section>
 
 </main>
 
+
+<!-- ПОДВАЛ -->
 <footer>
+
   <div class="logo">⭐ POX<span>STARS</span> SHOP</div>
-  <p>Магазин Telegram Stars и Telegram Premium</p>
-  <p>Бот: <a href="https://t.me/poxystarsbot">@poxystarsbot</a></p>
-  <p>Поддержка: <a href="https://t.me/doyall">@doyall</a></p>
+
+  <p>Магазин Telegram Stars и Premium</p>
+
+  <p>
+    <a href="#catalog">Каталог Stars</a> ·
+    <a href="#premium">Premium</a> ·
+    <a href="#how">Как купить</a>
+  </p>
+
+  <p>
+    Поддержка:
+    <a href="https://t.me/doyall">@doyall</a>
+  </p>
+
+  <p>
+    Telegram-бот:
+    <a href="https://t.me/poxystarsbot">@poxystarsbot</a>
+  </p>
+
   <p>© 2026 POXSTARS SHOP</p>
-  <p>POXSTARS SHOP — независимый магазин, не являющийся официальным сервисом Telegram.</p>
+
+  <p>
+    POXSTARS SHOP — независимый магазин,
+    не являющийся официальным сервисом Telegram.
+  </p>
+
 </footer>
 
+
+<!-- АНИМАЦИЯ СНЕГА -->
 <script>
 const snow = document.getElementById("snow");
 
-for (let i = 0; i < 45; i++) {
+for (let i = 0; i < 55; i++) {
   const flake = document.createElement("div");
+
   flake.className = "flake";
   flake.textContent = "❄";
+
   flake.style.left = Math.random() * 100 + "%";
   flake.style.fontSize = (8 + Math.random() * 13) + "px";
   flake.style.animationDuration = (7 + Math.random() * 12) + "s";
   flake.style.animationDelay = (Math.random() * 10) + "s";
+
   snow.appendChild(flake);
 }
 </script>
 
 </body>
 </html>
+```
